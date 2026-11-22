@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DateFly</title>
+  <meta name="description" content="DateFly — dünyanın her yerinden insanlarla tanış, sohbetler otomatik çevrilsin. Meet people worldwide, with chats translated automatically.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { --bg: #070b16; --card: #111a2b; --line: #22304a; --text: #eef2fa; --muted: #9aa8c2; --accent: #ff5a8a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -10%, #1c2440 0%, var(--bg) 60%); color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+    main { width: 100%; max-width: 560px; text-align: center; }
+    img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 40px rgba(255, 90, 138, .25); }
+    h1 { margin: 18px 0 6px; font-size: 34px; letter-spacing: -.02em; }
+    .lead { margin: 0 auto; max-width: 440px; color: var(--muted); }
+    .lead + .lead { margin-top: 6px; font-size: 14px; }
+    .badge { display: inline-block; margin-top: 18px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 14px; }
+    nav { margin-top: 28px; display: grid; gap: 10px; }
+    nav a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: var(--card);
+      border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none; text-align: left; }
+    nav a:hover, nav a:focus-visible { border-color: var(--accent); outline: none; }
+    nav small { color: var(--muted); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon.png" alt="DateFly">
+    <h1>DateFly</h1>
+    <p class="lead">Dünyanın her yerinden insanlarla tanış — sohbetlerin otomatik çevrilsin.</p>
+    <p class="lead">Meet people around the world, with your chats translated automatically.</p>
+    <span class="badge">Yakında Google Play'de · Coming soon to Google Play</span>
+    <nav>
+      <a href="https://privacy.dateflyapp.com/">Gizlilik Politikası <small>Privacy Policy</small></a>
+      <a href="https://terms.dateflyapp.com/">Kullanım Şartları <small>Terms of Use</small></a>
+      <a href="https://delete.dateflyapp.com/">Hesap Silme <small>Account Deletion</small></a>
+    </nav>
+    <footer>
+      Destek · Support: <a href="mailto:support@dateflyapp.com">support@dateflyapp.com</a><br>
+      © 2026 DateFly
+    </footer>
+  </main>
+</body>
+</html>
