@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DateFly</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="DateFly'a katıl, ikimiz de 100 jeton kazanalım! Join me on DateFly and we both get 100 coins!">
+  <meta property="og:title" content="DateFly 🎁 100 + 100">
+  <meta property="og:description" content="DateFly'a katıl, ikimiz de 100 jeton kazanalım! Join me on DateFly and we both get 100 coins!">
+  <meta property="og:image" content="https://dateflyapp.com/icon.png">
+  <link rel="icon" href="/icon.png">
+  <style>
+    :root { --bg: #070b16; --card: #111a2b; --line: #22304a; --text: #eef2fa; --muted: #9aa8c2; --accent: #ff5a8a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -10%, #1c2440 0%, var(--bg) 60%); color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+    main { width: 100%; max-width: 420px; text-align: center; }
+    img { width: 88px; height: 88px; border-radius: 20px; }
+    h1 { margin: 18px 0 20px; font-size: 24px; line-height: 1.3; }
+    .code { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    .code span { display: block; color: var(--muted); font-size: 14px; }
+    .code b { display: block; margin: 4px 0 10px; font-size: 30px; letter-spacing: 5px; direction: ltr; user-select: all; }
+    button { min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+    .get { display: block; margin-top: 16px; padding: 15px; border-radius: 16px; background: var(--accent); color: #23060f; font-weight: 700; font-size: 17px; text-decoration: none; }
+    button:focus-visible, .get:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    p { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icon.png" alt="DateFly">
+    <h1 id="title"></h1>
+    <div class="code" id="box" hidden>
+      <span id="label"></span>
+      <b id="code"></b>
+      <button type="button" id="copy"></button>
+    </div>
+    <a class="get" id="get" href="https://play.google.com/store/apps/details?id=com.datefly.app&amp;referrer=utm_source%3Dinvite%26utm_medium%3Dlink">Google Play</a>
+    <p id="hint"></p>
+    <p id="ios" hidden></p>
+  </main>
+  <script>
+    // [title, code label, copy, copied, download, where to enter it, iPhone]
+    const T = {
+      tr: ["DateFly'a katıl, ikimiz de 100 jeton kazanalım!", 'Davet kodun', 'Kodu kopyala', 'Kopyalandı ✓', "Google Play'den indir", "Kayıt olurken “Davet kodun var mı?” bölümüne bu kodu yapıştır.", 'iPhone sürümü yakında.'],
+      en: ['Join me on DateFly and we both get 100 coins!', 'Your invite code', 'Copy code', 'Copied ✓', 'Get it on Google Play', 'Paste this code under “Have an invite code?” when you sign up.', 'The iPhone version is coming soon.'],
+      es: ['¡Únete a DateFly y los dos ganamos 100 monedas!', 'Tu código de invitación', 'Copiar código', 'Copiado ✓', 'Descargar en Google Play', 'Pega este código al registrarte.', 'La versión para iPhone llegará pronto.'],
+      pt: ['Entre no DateFly e nós dois ganhamos 100 moedas!', 'Seu código de convite', 'Copiar código', 'Copiado ✓', 'Baixar no Google Play', 'Cole este código ao se cadastrar.', 'A versão para iPhone chega em breve.'],
+      fr: ['Rejoins-moi sur DateFly et on gagne tous les deux 100 jetons !', "Ton code d’invitation", 'Copier le code', 'Copié ✓', 'Télécharger sur Google Play', 'Colle ce code lors de ton inscription.', 'La version iPhone arrive bientôt.'],
+      de: ['Komm zu DateFly und wir bekommen beide 100 Münzen!', 'Dein Einladungscode', 'Code kopieren', 'Kopiert ✓', 'Bei Google Play laden', 'Füge diesen Code bei der Registrierung ein.', 'Die iPhone-Version kommt bald.'],
+      it: ['Unisciti a DateFly e riceviamo entrambi 100 monete!', 'Il tuo codice invito', 'Copia codice', 'Copiato ✓', 'Scarica da Google Play', 'Incolla questo codice quando ti registri.', 'La versione per iPhone arriva presto.'],
+      ru: ['Присоединяйся к DateFly, и мы оба получим 100 монет!', 'Твой код приглашения', 'Скопировать код', 'Скопировано ✓', 'Скачать в Google Play', 'Вставь этот код при регистрации.', 'Версия для iPhone скоро появится.'],
+      ar: ['انضم إلى DateFly وسنحصل كلانا على 100 عملة!', 'رمز دعوتك', 'نسخ الرمز', 'تم النسخ ✓', 'التنزيل من Google Play', 'الصق هذا الرمز عند التسجيل.', 'إصدار iPhone قريبًا.'],
+      hi: ['DateFly से जुड़ो, हम दोनों को 100 कॉइन मिलेंगे!', 'आपका आमंत्रण कोड', 'कोड कॉपी करें', 'कॉपी हो गया ✓', 'Google Play से डाउनलोड करें', 'साइन अप करते समय यह कोड पेस्ट करें।', 'iPhone संस्करण जल्द आ रहा है।'],
+      bn: ['DateFly-তে যোগ দাও, আমরা দুজনেই ১০০ কয়েন পাব!', 'তোমার আমন্ত্রণ কোড', 'কোড কপি করো', 'কপি হয়েছে ✓', 'Google Play থেকে ডাউনলোড', 'নিবন্ধনের সময় এই কোডটি পেস্ট করো।', 'iPhone সংস্করণ শীঘ্রই আসছে।'],
+      id: ['Gabung ke DateFly, kita berdua dapat 100 koin!', 'Kode undanganmu', 'Salin kode', 'Tersalin ✓', 'Unduh di Google Play', 'Tempel kode ini saat mendaftar.', 'Versi iPhone segera hadir.'],
+      th: ['มาเล่น DateFly ด้วยกัน เราจะได้ 100 เหรียญทั้งคู่!', 'รหัสเชิญของคุณ', 'คัดลอกรหัส', 'คัดลอกแล้ว ✓', 'ดาวน์โหลดจาก Google Play', 'วางรหัสนี้ตอนสมัครสมาชิก', 'เวอร์ชัน iPhone เร็ว ๆ นี้'],
+      ja: ['DateFlyに参加すると、2人とも100コインもらえます！', '招待コード', 'コードをコピー', 'コピーしました ✓', 'Google Playでダウンロード', '登録時にこのコードを貼り付けてください。', 'iPhone版は近日公開です。'],
+      zh: ['加入 DateFly，我们都能获得 100 金币！', '你的邀请码', '复制邀请码', '已复制 ✓', '在 Google Play 下载', '注册时粘贴此邀请码。', 'iPhone 版即将推出。'],
+      tl: ['Sumali sa DateFly at pareho tayong makakakuha ng 100 coin!', 'Ang iyong invite code', 'Kopyahin ang code', 'Nakopya na ✓', 'I-download sa Google Play', 'I-paste ang code na ito sa pag-sign up.', 'Malapit na ang bersyon para sa iPhone.'],
+      vi: ['Tham gia DateFly để cả hai cùng nhận 100 xu!', 'Mã mời của bạn', 'Sao chép mã', 'Đã sao chép ✓', 'Tải trên Google Play', 'Dán mã này khi đăng ký.', 'Phiên bản iPhone sắp ra mắt.'],
+    };
+    const $ = (id) => document.getElementById(id);
+    let lang = (navigator.language || 'en').toLowerCase().split('-')[0];
+    if (lang === 'fil') lang = 'tl';
+    if (!T[lang]) lang = 'en';
+    const s = T[lang];
+    document.documentElement.lang = lang;
+    if (lang === 'ar') document.documentElement.dir = 'rtl';
+    const raw = (new URLSearchParams(location.search).get('k') || '').trim().toUpperCase();
+    const code = /^[A-Z0-9]{8}$/.test(raw) ? raw : '';
+    $('title').textContent = s[0];
+    $('get').textContent = s[4];
+    $('ios').textContent = s[6];
+    $('ios').hidden = !(/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+    const copy = async () => {
+      try { await navigator.clipboard.writeText(code); $('copy').textContent = s[3]; } catch (_) {}
+    };
+    if (code) {
+      $('box').hidden = false;
+      $('label').textContent = s[1];
+      $('code').textContent = code;
+      $('copy').textContent = s[2];
+      $('hint').textContent = s[5];
+      $('copy').addEventListener('click', copy);
+      // The code is ready to paste after installing.
+      $('get').addEventListener('click', copy);
+    }
+  </script>
+</body>
+</html>

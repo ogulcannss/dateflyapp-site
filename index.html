@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DateFly</title>
   <meta name="description" content="DateFly — dünyanın her yerinden insanlarla tanış, sohbetler otomatik çevrilsin. Meet people worldwide, with chats translated automatically.">
+  <meta property="og:title" content="DateFly">
+  <meta property="og:description" content="Dünyanın her yerinden insanlarla tanış. Meet people worldwide.">
+  <meta property="og:image" content="https://dateflyapp.com/icon.png">
   <link rel="icon" href="icon.png">
   <style>
     :root { --bg: #070b16; --card: #111a2b; --line: #22304a; --text: #eef2fa; --muted: #9aa8c2; --accent: #ff5a8a; }
@@ -16,7 +19,10 @@
     h1 { margin: 18px 0 6px; font-size: 34px; letter-spacing: -.02em; }
     .lead { margin: 0 auto; max-width: 440px; color: var(--muted); }
     .lead + .lead { margin-top: 6px; font-size: 14px; }
-    .badge { display: inline-block; margin-top: 18px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 14px; }
+    .get { display: inline-flex; flex-direction: column; margin-top: 22px; padding: 12px 30px; border-radius: 16px; background: var(--accent); color: #23060f; font-weight: 700; font-size: 17px; text-decoration: none; }
+    .get small { font-weight: 500; font-size: 13px; }
+    .get:hover { filter: brightness(1.08); } .get:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .soon { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
     nav { margin-top: 28px; display: grid; gap: 10px; }
     nav a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: var(--card);
       border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none; text-align: left; }
@@ -32,7 +38,8 @@
     <h1>DateFly</h1>
     <p class="lead">Dünyanın her yerinden insanlarla tanış — sohbetlerin otomatik çevrilsin.</p>
     <p class="lead">Meet people around the world, with your chats translated automatically.</p>
-    <span class="badge">Yakında Google Play'de · Coming soon to Google Play</span>
+    <a class="get" href="https://play.google.com/store/apps/details?id=com.datefly.app">Google Play'den indir <small>Get it on Google Play</small></a>
+    <p class="soon">iPhone sürümü yakında · iPhone version coming soon</p>
     <nav>
       <a href="https://privacy.dateflyapp.com/">Gizlilik Politikası <small>Privacy Policy</small></a>
       <a href="https://terms.dateflyapp.com/">Kullanım Şartları <small>Terms of Use</small></a>
