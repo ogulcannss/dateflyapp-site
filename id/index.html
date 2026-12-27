@@ -39,7 +39,7 @@
 <meta property="og:image:alt" content="DateFly">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="/assets/globe.webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=394599cf">
+<link rel="stylesheet" href="/assets/site.css?v=edcce465">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dateflyapp.com/#org","name":"DateFly","url":"https://dateflyapp.com/","logo":"https://dateflyapp.com/icon.png","email":"support@dateflyapp.com"},{"@type":"WebSite","@id":"https://dateflyapp.com/#site","name":"DateFly","url":"https://dateflyapp.com/","publisher":{"@id":"https://dateflyapp.com/#org"}},{"@type":"WebPage","@id":"https://dateflyapp.com/id/#page","url":"https://dateflyapp.com/id/","name":"DateFly: kenalan dengan orang dari negara lain","description":"DateFly adalah aplikasi kencan dan sosial untuk orang dewasa (18+). Match langsung dengan orang dari negara lain, terjemahkan pesan, dan rawat burung bersama.","inLanguage":"id","isPartOf":{"@id":"https://dateflyapp.com/#site"},"audience":{"@type":"PeopleAudience","requiredMinAge":18}}]}</script>
 </head>
 <body>
@@ -55,7 +55,9 @@
   <div>
     <h1>Sapa belahan dunia yang lain</h1>
     <p class="sub">DateFly adalah aplikasi kencan dan sosial untuk orang dewasa. Match langsung dengan orang dari negara lain, baca pesannya dalam bahasamu, lalu lihat ke mana arahnya.</p>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.datefly.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Prapendaftaran di Google Play</a>
+    <a class="btn" data-play href="https://play.google.com/store/apps/details?id=com.datefly.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton%26utm_campaign%3Dsite_id"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Prapendaftaran di Google Play</a>
+    <button type="button" class="btn tell" hidden>Kirim ke teman yang pakai Android</button>
+    <div class="scan"><img src="/assets/qr.svg" width="148" height="148" alt="Prapendaftaran di Google Play: dateflyapp.com/q"><p>Pindai dengan ponselmu untuk prapendaftaran</p></div>
     <div class="state"><p>Prapendaftaran sudah dibuka di ponsel Android: Google Play akan memberi tahu saat DateFly dirilis.</p><p>Versi iPhone segera hadir.</p></div>
     <p class="age"><b>18+</b> Untuk usia 18 tahun ke atas</p>
   </div>
@@ -112,7 +114,9 @@
 </div></section>
 <section class="wrap end">
   <h2>Satu match, dua dunia</h2>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.datefly.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Prapendaftaran di Google Play</a>
+  <a class="btn" data-play href="https://play.google.com/store/apps/details?id=com.datefly.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton%26utm_campaign%3Dsite_id"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Prapendaftaran di Google Play</a>
+    <button type="button" class="btn tell" hidden>Kirim ke teman yang pakai Android</button>
+    <div class="scan"><img src="/assets/qr.svg" width="148" height="148" alt="Prapendaftaran di Google Play: dateflyapp.com/q"><p>Pindai dengan ponselmu untuk prapendaftaran</p></div>
   <div class="state"><p>Prapendaftaran sudah dibuka di ponsel Android: Google Play akan memberi tahu saat DateFly dirilis.</p><p>Versi iPhone segera hadir.</p></div>
   <p class="free">DateFly gratis digunakan dan berisi iklan. Koin serta langganan Plus, Gold, dan Platinum bersifat opsional.</p>
   <img src="/assets/journey.webp" width="720" height="343" alt="" loading="lazy">
@@ -126,5 +130,13 @@
   <p>Bantuan: <a href="mailto:support@dateflyapp.com"><bdi>support@dateflyapp.com</bdi></a></p>
   <p><bdi>© 2026 DateFly</bdi></p>
 </div></footer>
+<script>(function(){var d=document,q=new URLSearchParams(location.search),s=q.get('utm_source'),r='';try{r=new URL(d.referrer).hostname}catch(e){}
+if(!s&&r&&r!==location.hostname)s=r;s=(s||'').toLowerCase().replace(/^(www|m|l|lm)\./,'').replace(/[^a-z0-9._-]/g,'').slice(0,40);
+if(s)d.querySelectorAll('a[data-play]').forEach(function(a){a.href=a.href.replace('utm_source%3Dwebsite','utm_source%3D'+s)});
+if((/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))){d.documentElement.classList.add('apple');if(navigator.share)d.querySelectorAll('.tell').forEach(function(b){b.hidden=false;b.onclick=function(){navigator.share({title:d.title,url:d.querySelector('link[rel=canonical]').href+'?utm_source=friend'}).catch(function(){})}})}
+var m=d.querySelector('.langs');function shut(){m.open=false}
+d.addEventListener('pointerdown',function(e){if(!m.contains(e.target))shut()});
+m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))shut()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){shut();m.querySelector('summary').focus()}})})()</script>
 </body>
 </html>

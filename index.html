@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){if(location.hash==='#en')return;var a=["en","tr","es","pt","fr","de","it","ru","ar","hi","bn","id","th","ja","zh","tl","vi"],n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){var l=String(n[i]).toLowerCase().split('-')[0];if(l==='fil')l='tl';if(l==='en')return;if(a.indexOf(l)>0){location.replace('/'+l+'/'+location.search);return}}})()</script>
+<script>(function(){if(location.hash==='#en')return;var a=["en","tr","es","pt","fr","de","it","ru","ar","hi","bn","id","th","ja","zh","tl","vi"],n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){var l=String(n[i]).toLowerCase().split('-')[0];if(l==='fil')l='tl';if(l==='en')return;if(a.indexOf(l)>0){var s=location.search,r=document.referrer.split('/')[2];if(!s&&r&&r!==location.host)s='?utm_source='+encodeURIComponent(r);location.replace('/'+l+'/'+s);return}}})()</script>
 <title>DateFly: meet people from other countries</title>
 <meta name="description" content="DateFly is a dating and social app for adults (18+). Match live with someone from another country, translate messages with a tap and raise a bird together.">
 <link rel="canonical" href="https://dateflyapp.com/">
@@ -40,7 +40,7 @@
 <meta property="og:image:alt" content="DateFly">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="/assets/globe.webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=394599cf">
+<link rel="stylesheet" href="/assets/site.css?v=edcce465">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dateflyapp.com/#org","name":"DateFly","url":"https://dateflyapp.com/","logo":"https://dateflyapp.com/icon.png","email":"support@dateflyapp.com"},{"@type":"WebSite","@id":"https://dateflyapp.com/#site","name":"DateFly","url":"https://dateflyapp.com/","publisher":{"@id":"https://dateflyapp.com/#org"}},{"@type":"WebPage","@id":"https://dateflyapp.com/#page","url":"https://dateflyapp.com/","name":"DateFly: meet people from other countries","description":"DateFly is a dating and social app for adults (18+). Match live with someone from another country, translate messages with a tap and raise a bird together.","inLanguage":"en","isPartOf":{"@id":"https://dateflyapp.com/#site"},"audience":{"@type":"PeopleAudience","requiredMinAge":18}}]}</script>
 </head>
 <body>
@@ -56,7 +56,9 @@
   <div>
     <h1>Say hello to the other side of the world</h1>
     <p class="sub">DateFly is a dating and social app for adults. Match live with someone from another country, read their messages in your own language, and see where it goes.</p>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.datefly.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Pre-register on Google Play</a>
+    <a class="btn" data-play href="https://play.google.com/store/apps/details?id=com.datefly.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton%26utm_campaign%3Dsite_en"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Pre-register on Google Play</a>
+    <button type="button" class="btn tell" hidden>Send to a friend with Android</button>
+    <div class="scan"><img src="/assets/qr.svg" width="148" height="148" alt="Pre-register on Google Play: dateflyapp.com/q"><p>Scan with your phone to pre-register</p></div>
     <div class="state"><p>Pre-registration is open on Android phones: Google Play tells you when DateFly launches.</p><p>The iPhone version is coming soon.</p></div>
     <p class="age"><b>18+</b> For people aged 18 and over</p>
   </div>
@@ -113,7 +115,9 @@
 </div></section>
 <section class="wrap end">
   <h2>One match, two worlds</h2>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.datefly.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Pre-register on Google Play</a>
+  <a class="btn" data-play href="https://play.google.com/store/apps/details?id=com.datefly.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton%26utm_campaign%3Dsite_en"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Pre-register on Google Play</a>
+    <button type="button" class="btn tell" hidden>Send to a friend with Android</button>
+    <div class="scan"><img src="/assets/qr.svg" width="148" height="148" alt="Pre-register on Google Play: dateflyapp.com/q"><p>Scan with your phone to pre-register</p></div>
   <div class="state"><p>Pre-registration is open on Android phones: Google Play tells you when DateFly launches.</p><p>The iPhone version is coming soon.</p></div>
   <p class="free">DateFly is free to use and contains ads. Coins and the Plus, Gold and Platinum subscriptions are optional.</p>
   <img src="/assets/journey.webp" width="720" height="343" alt="" loading="lazy">
@@ -127,5 +131,13 @@
   <p>Support: <a href="mailto:support@dateflyapp.com"><bdi>support@dateflyapp.com</bdi></a></p>
   <p><bdi>© 2026 DateFly</bdi></p>
 </div></footer>
+<script>(function(){var d=document,q=new URLSearchParams(location.search),s=q.get('utm_source'),r='';try{r=new URL(d.referrer).hostname}catch(e){}
+if(!s&&r&&r!==location.hostname)s=r;s=(s||'').toLowerCase().replace(/^(www|m|l|lm)\./,'').replace(/[^a-z0-9._-]/g,'').slice(0,40);
+if(s)d.querySelectorAll('a[data-play]').forEach(function(a){a.href=a.href.replace('utm_source%3Dwebsite','utm_source%3D'+s)});
+if((/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))){d.documentElement.classList.add('apple');if(navigator.share)d.querySelectorAll('.tell').forEach(function(b){b.hidden=false;b.onclick=function(){navigator.share({title:d.title,url:d.querySelector('link[rel=canonical]').href+'?utm_source=friend'}).catch(function(){})}})}
+var m=d.querySelector('.langs');function shut(){m.open=false}
+d.addEventListener('pointerdown',function(e){if(!m.contains(e.target))shut()});
+m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))shut()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){shut();m.querySelector('summary').focus()}})})()</script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.datefly.app",
+      "sha256_cert_fingerprints": [
+        "59:CC:97:BC:6D:17:A1:97:F5:3B:78:9B:6A:1E:E7:8D:30:FD:32:E1:3E:57:DD:68:DC:AD:C1:E5:7B:8C:23:B3",
+        "F5:EC:7A:01:67:DF:9E:2B:B5:CF:14:FB:A1:B4:C3:68:6F:A1:81:84:76:D8:FB:95:E3:FA:80:55:E3:A0:49:62",
+        "DA:FF:58:9A:3B:9E:6C:30:1C:DC:D3:61:05:49:EE:3E:BA:BA:C1:19:75:10:EB:4B:90:DF:ED:A9:E9:AB:65:9A",
+        "73:20:F0:B7:E4:60:26:FE:86:C3:D7:73:3D:A1:DF:4E:56:04:54:DC:41:D6:75:DA:F8:4C:3B:71:E1:72:1F:26"
+      ]
+    }
+  }
+]

@@ -10,6 +10,8 @@ import T from './texts.mjs';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://dateflyapp.com';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.datefly.app';
+// Google Play's install referrer: which button a pre-registration came from.
+const play = (l, medium) => `${PLAY}&referrer=${encodeURIComponent(`utm_source=website&utm_medium=${medium}&utm_campaign=site_${l}`)}`;
 const LEGAL = ['https://privacy.dateflyapp.com/', 'https://terms.dateflyapp.com/', 'https://sites.google.com/view/datefly-safety/', 'https://delete.dateflyapp.com/'];
 const GIFTS = ['rose', 'matryoshka', 'bosphorus_bridge', 'sakura_gift', 'eiffel_tower', 'taco_gift', 'thai_elephant', 'panda_gift', 'moroccan_lantern', 'bali_temple', 'big_ben_gift', 'windmill_gift'];
 const FLAG_LANG = { gb: 'en', tr: 'tr', es: 'es', br: 'pt', fr: 'fr', it: 'it', de: 'de', ru: 'ru', sa: 'ar', in: 'hi', kr: 'ko', bd: 'bn', id: 'id', th: 'th', jp: 'ja', cn: 'zh-Hans', ph: 'fil', vn: 'vi' };
@@ -27,7 +29,20 @@ for (const l of langs)
 
 // First visit to dateflyapp.com: open the page in the browser's language. "#en" (the English link
 // in the language list) keeps English. Nothing is stored in the browser.
-const PICK = `(function(){if(location.hash==='#en')return;var a=${JSON.stringify(langs)},n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){var l=String(n[i]).toLowerCase().split('-')[0];if(l==='fil')l='tl';if(l==='en')return;if(a.indexOf(l)>0){location.replace('/'+l+'/'+location.search);return}}})()`;
+const PICK = `(function(){if(location.hash==='#en')return;var a=${JSON.stringify(langs)},n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){var l=String(n[i]).toLowerCase().split('-')[0];if(l==='fil')l='tl';if(l==='en')return;if(a.indexOf(l)>0){var s=location.search,r=document.referrer.split('/')[2];if(!s&&r&&r!==location.host)s='?utm_source='+encodeURIComponent(r);location.replace('/'+l+'/'+s);return}}})()`;
+
+// iPhone visitors get a "send to a friend" button instead of Google Play (only where the share menu
+// exists). A visitor who came from a post keeps that source: from a ?utm_source= link, or from the
+// site they clicked on. Nothing is stored or sent anywhere except in the Google Play link itself.
+const APPLE = `(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))`;
+const JS = `(function(){var d=document,q=new URLSearchParams(location.search),s=q.get('utm_source'),r='';try{r=new URL(d.referrer).hostname}catch(e){}
+if(!s&&r&&r!==location.hostname)s=r;s=(s||'').toLowerCase().replace(/^(www|m|l|lm)\\./,'').replace(/[^a-z0-9._-]/g,'').slice(0,40);
+if(s)d.querySelectorAll('a[data-play]').forEach(function(a){a.href=a.href.replace('utm_source%3Dwebsite','utm_source%3D'+s)});
+if(${APPLE}){d.documentElement.classList.add('apple');if(navigator.share)d.querySelectorAll('.tell').forEach(function(b){b.hidden=false;b.onclick=function(){navigator.share({title:d.title,url:d.querySelector('link[rel=canonical]').href+'?utm_source=friend'}).catch(function(){})}})}
+var m=d.querySelector('.langs');function shut(){m.open=false}
+d.addEventListener('pointerdown',function(e){if(!m.contains(e.target))shut()});
+m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))shut()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){shut();m.querySelector('summary').focus()}})})()`;
 
 const PLANE = 'M21 0 4 4 -5 15 -9 15 -4 4 -13 4 -17 9 -20 9 -18 0 -20 -9 -17 -9 -13 -4 -4 -4 -9 -15 -5 -15 4 -4Z';
 const flag = (f, cls = '') => `<img${cls && ` class="${cls}"`} src="/assets/flags/${f}.svg" width="40" height="40" alt="" loading="lazy">`;
@@ -66,7 +81,10 @@ ${langs.map((x) => `<link rel="alternate" hreflang="${code(x)}" href="${SITE}${u
   ],
 }).replace(/</g, '\\u003c')}</script>`;
 
-const button = (t) => `<a class="btn" href="${e(PLAY)}"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>${e(t.btn)}</a>`;
+// Google Play shows no pre-register button on computers, so those get a code to scan (site.css decides).
+const button = (l, t) => `<a class="btn" data-play href="${e(play(l, 'button'))}"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>${e(t.btn)}</a>
+    <button type="button" class="btn tell" hidden>${e(t.tell)}</button>
+    <div class="scan"><img src="/assets/qr.svg" width="148" height="148" alt="${e(t.btn)}: dateflyapp.com/q"><p>${e(t.scan)}</p></div>`;
 const state = (t) => `<div class="state"><p>${e(t.note)}</p><p>${e(t.ios)}</p></div>`;
 
 function page(l) {
@@ -92,7 +110,7 @@ ${head(l, t)}
   <div>
     <h1>${e(t.h1)}</h1>
     <p class="sub">${e(t.sub)}</p>
-    ${button(t)}
+    ${button(l, t)}
     ${state(t)}
     <p class="age"><b>18+</b> ${e(t.adult)}</p>
   </div>
@@ -149,7 +167,7 @@ ${head(l, t)}
 </div></section>
 <section class="wrap end">
   <h2>${e(t.endh)}</h2>
-  ${button(t)}
+  ${button(l, t)}
   ${state(t)}
   <p class="free">${e(t.free)}</p>
   <img src="/assets/journey.webp" width="720" height="343" alt="" loading="lazy">
@@ -160,6 +178,7 @@ ${head(l, t)}
   <p>${e(t.support)}: <a href="mailto:support@dateflyapp.com"><bdi>support@dateflyapp.com</bdi></a></p>
   <p><bdi>© 2026 DateFly</bdi></p>
 </div></footer>
+<script>${JS}</script>
 </body>
 </html>
 `;
@@ -193,6 +212,28 @@ write('404.html', `<!doctype html>
 </body>
 </html>
 `);
+
+// q/ is the address in the code on the site: Android goes to Google Play, everyone else to the site.
+write('q/index.html', `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DateFly</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b16">
+<script>location.replace(/Android/.test(navigator.userAgent)?${JSON.stringify(play('scan', 'qr'))}:'/?utm_source=qr')</script>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="${css}">
+</head>
+<body><main class="wrap end"><h1>DateFly</h1><a class="btn" href="${e(play('scan', 'qr'))}">Google Play</a></main></body>
+</html>
+`);
+
+// Every file a page points to must exist.
+for (const l of langs)
+  for (const [, f] of page(l).matchAll(/(?:src|href)="\/([^"?#]*)/g))
+    if (!fs.existsSync(path.join(ROOT, f))) throw new Error(`missing file: ${f}`);
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

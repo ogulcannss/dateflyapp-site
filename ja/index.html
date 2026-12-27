@@ -39,7 +39,7 @@
 <meta property="og:image:alt" content="DateFly">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="/assets/globe.webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=394599cf">
+<link rel="stylesheet" href="/assets/site.css?v=edcce465">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dateflyapp.com/#org","name":"DateFly","url":"https://dateflyapp.com/","logo":"https://dateflyapp.com/icon.png","email":"support@dateflyapp.com"},{"@type":"WebSite","@id":"https://dateflyapp.com/#site","name":"DateFly","url":"https://dateflyapp.com/","publisher":{"@id":"https://dateflyapp.com/#org"}},{"@type":"WebPage","@id":"https://dateflyapp.com/ja/#page","url":"https://dateflyapp.com/ja/","name":"DateFly：海外の人と出会えるアプリ","description":"DateFlyは大人（18歳以上）のためのマッチング・交流アプリです。海外の人とリアルタイムでマッチし、ワンタップでメッセージを翻訳。ふたりで鳥も育てられます。","inLanguage":"ja","isPartOf":{"@id":"https://dateflyapp.com/#site"},"audience":{"@type":"PeopleAudience","requiredMinAge":18}}]}</script>
 </head>
 <body>
@@ -55,7 +55,9 @@
   <div>
     <h1>地球の裏側に、こんにちは。</h1>
     <p class="sub">DateFlyは大人のためのマッチング・交流アプリです。海外の人とリアルタイムでマッチして、相手のメッセージを自分の言葉で読んでみませんか。</p>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.datefly.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Google Playで事前登録</a>
+    <a class="btn" data-play href="https://play.google.com/store/apps/details?id=com.datefly.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton%26utm_campaign%3Dsite_ja"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Google Playで事前登録</a>
+    <button type="button" class="btn tell" hidden>Androidを使っている友達に送る</button>
+    <div class="scan"><img src="/assets/qr.svg" width="148" height="148" alt="Google Playで事前登録: dateflyapp.com/q"><p>スマホで読み取って事前登録</p></div>
     <div class="state"><p>Androidスマートフォンで事前登録を受付中です。DateFlyの公開時にGoogle Playからお知らせが届きます。</p><p>iPhone版は近日公開です。</p></div>
     <p class="age"><b>18+</b> 18歳以上の方が対象です</p>
   </div>
@@ -112,7 +114,9 @@
 </div></section>
 <section class="wrap end">
   <h2>ひとつのマッチ、ふたつの世界</h2>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.datefly.app"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Google Playで事前登録</a>
+  <a class="btn" data-play href="https://play.google.com/store/apps/details?id=com.datefly.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton%26utm_campaign%3Dsite_ja"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.500 20.500 12 2 22.500Z" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Google Playで事前登録</a>
+    <button type="button" class="btn tell" hidden>Androidを使っている友達に送る</button>
+    <div class="scan"><img src="/assets/qr.svg" width="148" height="148" alt="Google Playで事前登録: dateflyapp.com/q"><p>スマホで読み取って事前登録</p></div>
   <div class="state"><p>Androidスマートフォンで事前登録を受付中です。DateFlyの公開時にGoogle Playからお知らせが届きます。</p><p>iPhone版は近日公開です。</p></div>
   <p class="free">DateFlyは無料で使えます（広告あり）。コインとPlus、Gold、Platinumのサブスクリプションは任意です。</p>
   <img src="/assets/journey.webp" width="720" height="343" alt="" loading="lazy">
@@ -126,5 +130,13 @@
   <p>サポート: <a href="mailto:support@dateflyapp.com"><bdi>support@dateflyapp.com</bdi></a></p>
   <p><bdi>© 2026 DateFly</bdi></p>
 </div></footer>
+<script>(function(){var d=document,q=new URLSearchParams(location.search),s=q.get('utm_source'),r='';try{r=new URL(d.referrer).hostname}catch(e){}
+if(!s&&r&&r!==location.hostname)s=r;s=(s||'').toLowerCase().replace(/^(www|m|l|lm)\./,'').replace(/[^a-z0-9._-]/g,'').slice(0,40);
+if(s)d.querySelectorAll('a[data-play]').forEach(function(a){a.href=a.href.replace('utm_source%3Dwebsite','utm_source%3D'+s)});
+if((/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))){d.documentElement.classList.add('apple');if(navigator.share)d.querySelectorAll('.tell').forEach(function(b){b.hidden=false;b.onclick=function(){navigator.share({title:d.title,url:d.querySelector('link[rel=canonical]').href+'?utm_source=friend'}).catch(function(){})}})}
+var m=d.querySelector('.langs');function shut(){m.open=false}
+d.addEventListener('pointerdown',function(e){if(!m.contains(e.target))shut()});
+m.addEventListener('focusout',function(e){if(e.relatedTarget&&!m.contains(e.relatedTarget))shut()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){shut();m.querySelector('summary').focus()}})})()</script>
 </body>
 </html>
