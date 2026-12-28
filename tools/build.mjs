@@ -1,4 +1,4 @@
-// Writes index.html, one folder per language, 404.html, sitemap.xml and robots.txt from texts.mjs.
+// Writes index.html, one folder per language, 404.html, egg/, sitemap.xml and robots.txt from texts.mjs.
 // No packages needed. After changing a text or this file, run: node tools/build.mjs
 // d/index.html, app-ads.txt, CNAME and assets/ are not touched.
 import fs from 'node:fs';
@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import T from './texts.mjs';
+import { eggPage } from './egg.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://dateflyapp.com';
@@ -148,7 +149,7 @@ ${head(l, t)}
   </section>
   ${leg(false)}
   <section class="stop">
-    <div><h2>${e(t.s4h)}</h2><p>${e(t.s4p)}</p></div>
+    <div><h2>${e(t.s4h)}</h2><p>${e(t.s4p)}</p><a class="half-egg" href="/egg/?l=${l}">${e(t.egg[14])}</a></div>
     <div class="pic nest" aria-hidden="true">
       <img src="/assets/bird.svg" width="360" height="300" alt="" loading="lazy">
       <span><b ${here}>${e(t.bird[0])}</b><i ${there}>${e(t.bird[1])}</i></span>
@@ -229,6 +230,8 @@ write('q/index.html', `<!doctype html>
 <body><main class="wrap end"><h1>DateFly</h1><a class="btn" href="${e(play('scan', 'qr'))}">Google Play</a></main></body>
 </html>
 `);
+
+write('egg/index.html', eggPage({ T, langs, code, css, site: SITE, play, apple: APPLE, birdSvg: fs.readFileSync(path.join(ROOT, 'assets/bird.svg'), 'utf8'), e }));
 
 // Every file a page points to must exist.
 for (const l of langs)
